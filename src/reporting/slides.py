@@ -263,8 +263,8 @@ def build_slides(results, first_id, logos):
                          MUTED, margin="24px 0 48px") + highlights,
                   "", logos)
 
-    s15 = section(ids[2], total, "Coverage: il modello era troppo sicuro, lo calibriamo", CALIBRATION_NOTES,
-                  "Coverage: il modello era troppo sicuro, lo calibriamo",
+    s15 = section(ids[2], total, "Calibrazione: il modello era troppo sicuro", CALIBRATION_NOTES,
+                  "Calibrazione: il modello era troppo sicuro",
                   '<div style="display: flex; gap: 64px; align-items: flex-start;"><div style="width: 1080px; flex-shrink: 0;">'
                   + image_tag(figures / "coverage-per-insieme.png", "Coverage dell'intervallo 0.1-0.9 per indice e split",
                               "width: 1080px; height: auto; display: block;")
