@@ -270,7 +270,7 @@ def build_slides(results, first_id, logos):
                   + table(["ablation", "pinball", "CRPS", "MASE", "coverage"], table_rows, 0)
                   + text("Validation, media dei 3 indici, ensemble di 3 seed non calibrati.", 26, MUTED, margin="24px 0 0")
                   + f'</div><div style="width: 640px; padding-top: 20px;">{verdict}</div></div>',
-                  "Fonte: results/ablazioni/ablazioni.md (python -m src.main ablazioni)", logos)
+                  "", logos)
 
     near, far = days_group(groups, "<=10", "MAE"), days_group(groups, ">30", "MAE")
     near_ref, far_ref = days_group(groups, "<=10", "MAE rif"), days_group(groups, ">30", "MAE rif")
