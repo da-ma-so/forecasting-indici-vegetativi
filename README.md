@@ -20,7 +20,7 @@ A partire da serie temporali Sentinel-2 e meteo (dataset **GreenEarthNet**, mini
 ## Dati e split
 
 | Split | Cartella su disco | Finestre usate | Nelle slide | Contenuto |
-|---|---|
+|---|---|---|---|---|
 | train | `train_multi_output_clear_sky` | 55.298 (31 aree su 84) | 55.338 | aree di train con almeno il 60% di terreno coltivabile, 2017-2019 e qualche finestra del 2020 (confermate ok dai docenti) |
 | id | `val_chopped_multi_output_clear_sky` | 3.336 | 3.336 | vicino alle location di train, 2020 (corrisponde alla cache `val_chopped_multi_output_clear_sky`) |
 | ood-s | `ood-s_chopped_multi_output_clear_sky` | 25.576 | 25.619 | regioni mai viste, 2017-2019 |
@@ -33,7 +33,7 @@ A partire da serie temporali Sentinel-2 e meteo (dataset **GreenEarthNet**, mini
 **Validation.** Dentro il train filtrato, fissata in `splits/validation.json` (seed 42): il 20% delle finestre, come la validation interna dei docenti, in due parti senza minicubi in comune:
 
 | Parte | Finestre | Quota | Minicubi | Aree |
-|---|---|
+|---|---|---|---|---|
 | train | 43.954 | 79,5% | 9.273 | 25 |
 | val-zone (aree intere, mai viste in train) | 5.810 | 10,5% | 1.153 | 6 |
 | val-cubi (minicubi interi, in aree viste) | 5.534 | 10,0% | 1.161 | 25 |
@@ -70,7 +70,7 @@ python -m src.main metriche ens-finale-calibrato               # solo le metrich
 Gli altri risultati finali si rifanno con un comando ciascuno e finiscono in `results/`:
 
 | Cosa | Comando | Dove |
-|---|---|
+|---|---|---|
 | Baseline (persistenza, climatologia, quantile regression) | `python -m src.main tabella` | [results/baseline.md](results/baseline.md) |
 | Ablation sulla validation | `python -m src.main ablazioni` (legge le previsioni delle 9 run di ablation, che non sono nella release: senza, vanno riallenate con i comandi di [docs/training.md](docs/training.md)) | [results/ablazioni/ablazioni.md](results/ablazioni/ablazioni.md) |
 | Coverage per insieme ed esempi di previsione | `python -m src.main grafici ens-finale-calibrato` | [results/grafici/](results/grafici/) |
@@ -248,7 +248,7 @@ Il comando fa le stesse operazioni del modello finale: previsioni delle 3 reti d
 ## Test
 
 ```bash
-python -m src.main test               # tutti i test, circa 4 secondi, non servono i dati
+python -m src.main test               # tutti i test, circa 30-45 secondi, non servono i dati
 python -m pytest -k pinball           # solo i test con "pinball" nel nome
 ```
 
