@@ -275,8 +275,8 @@ def build_slides(results, first_id, logos):
                   for m in ABLATION_LABELS for r in [ablation_rows[(m, "validation")]]]
     residual_low, residual_high = paired_range(paired, "ens-abl-senza-residuo", "val-cubi")
     verdict = "".join((
-        callout("Il residuo resta", f"Senza, il CRPS su val-cubi peggiora di {num(residual_low)}–{num(residual_high)}, "
-                "con intervalli sopra 0.", ACCENT),
+        callout("Il residuo resta", f"Senza, il CRPS sulle aree già viste peggiora di {num(residual_low)}–{num(residual_high)}, "
+                "e l'intervallo non include lo zero. Sulle aree mai viste non c'è differenza misurabile.", ACCENT),
         callout("L'orizzonte in giorni non si misura", "Differenze dentro il rumore: né utile né inutile.", OCRA)))
     s16 = section(ids[3], total, "Ablation: cosa conta nel modello",
                   "Nelle ablation togliamo un pezzo alla volta, con gli stessi iperparametri e gli stessi tre semi, e confrontiamo "
