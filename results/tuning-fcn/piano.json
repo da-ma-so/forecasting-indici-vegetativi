@@ -1,0 +1,477 @@
+{
+  "fingerprint": "fa1398d3554ca9e8",
+  "plan": {
+    "sampling_seed": 0,
+    "balanced": {
+      "key": "model.cell",
+      "values": [
+        "gru",
+        "lstm",
+        "rnn"
+      ],
+      "runs_per_value": 12
+    },
+    "space": {
+      "train.lr": {
+        "type": "log_uniform",
+        "low": 0.0001,
+        "high": 0.01
+      },
+      "model.hidden_size": {
+        "type": "choice",
+        "values": [
+          32,
+          64,
+          128
+        ]
+      },
+      "model.dropout": {
+        "type": "uniform",
+        "low": 0.0,
+        "high": 0.4
+      },
+      "model.num_layers": {
+        "type": "choice",
+        "values": [
+          1,
+          2
+        ]
+      },
+      "model.bidirectional_future": {
+        "type": "choice",
+        "values": [
+          false,
+          true
+        ]
+      }
+    },
+    "selection": {
+      "metric": "PINBALL",
+      "top": 5,
+      "extra_seeds": [
+        1,
+        2
+      ]
+    }
+  },
+  "config": {
+    "seed": 42,
+    "model": {
+      "cell": "gru",
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "bidirectional_future": false,
+      "horizon_scale_days": 30,
+      "fcn_history": true
+    },
+    "train": {
+      "epochs": 50,
+      "patience": 6,
+      "lr_patience": 2,
+      "lr_factor": 0.5,
+      "max_grad_norm": 1.0,
+      "batch_size": 256,
+      "lr": 0.001,
+      "num_workers": 0
+    }
+  },
+  "configurations": [
+    {
+      "name": "config-01",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.00188,
+        "model.hidden_size": 64,
+        "model.dropout": 0.0164,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-02",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00423,
+        "model.hidden_size": 32,
+        "model.dropout": 0.365,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-03",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00288,
+        "model.hidden_size": 64,
+        "model.dropout": 0.374,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-04",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.000101,
+        "model.hidden_size": 128,
+        "model.dropout": 0.343,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-05",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00288,
+        "model.hidden_size": 128,
+        "model.dropout": 0.345,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-06",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.000398,
+        "model.hidden_size": 64,
+        "model.dropout": 0.169,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-07",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.000177,
+        "model.hidden_size": 32,
+        "model.dropout": 0.259,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-08",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.000585,
+        "model.hidden_size": 64,
+        "model.dropout": 0.399,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-09",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00235,
+        "model.hidden_size": 128,
+        "model.dropout": 0.275,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-10",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.000186,
+        "model.hidden_size": 64,
+        "model.dropout": 0.289,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-11",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.000417,
+        "model.hidden_size": 64,
+        "model.dropout": 0.356,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-12",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00052,
+        "model.hidden_size": 128,
+        "model.dropout": 0.229,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-13",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.00154,
+        "model.hidden_size": 64,
+        "model.dropout": 0.157,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-14",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.000285,
+        "model.hidden_size": 128,
+        "model.dropout": 0.249,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-15",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00463,
+        "model.hidden_size": 64,
+        "model.dropout": 0.0957,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-16",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.000131,
+        "model.hidden_size": 128,
+        "model.dropout": 0.134,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-17",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.000796,
+        "model.hidden_size": 128,
+        "model.dropout": 0.0923,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-18",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.000644,
+        "model.hidden_size": 32,
+        "model.dropout": 0.0794,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-19",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.00145,
+        "model.hidden_size": 128,
+        "model.dropout": 0.269,
+        "model.num_layers": 1,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-20",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00766,
+        "model.hidden_size": 32,
+        "model.dropout": 0.146,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-21",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00181,
+        "model.hidden_size": 128,
+        "model.dropout": 0.176,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-22",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.001,
+        "model.hidden_size": 128,
+        "model.dropout": 0.17,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-23",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00978,
+        "model.hidden_size": 64,
+        "model.dropout": 0.184,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-24",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.000988,
+        "model.hidden_size": 128,
+        "model.dropout": 0.212,
+        "model.num_layers": 1,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-25",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.000675,
+        "model.hidden_size": 32,
+        "model.dropout": 0.284,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-26",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00017,
+        "model.hidden_size": 128,
+        "model.dropout": 0.292,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-27",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00863,
+        "model.hidden_size": 128,
+        "model.dropout": 0.345,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-28",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.00821,
+        "model.hidden_size": 128,
+        "model.dropout": 0.0595,
+        "model.num_layers": 2,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-29",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00602,
+        "model.hidden_size": 64,
+        "model.dropout": 0.192,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-30",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00402,
+        "model.hidden_size": 32,
+        "model.dropout": 0.369,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-31",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.0012,
+        "model.hidden_size": 64,
+        "model.dropout": 0.372,
+        "model.num_layers": 1,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-32",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.00291,
+        "model.hidden_size": 32,
+        "model.dropout": 0.246,
+        "model.num_layers": 2,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-33",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00274,
+        "model.hidden_size": 32,
+        "model.dropout": 0.303,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    },
+    {
+      "name": "config-34",
+      "params": {
+        "model.cell": "gru",
+        "train.lr": 0.00721,
+        "model.hidden_size": 64,
+        "model.dropout": 0.0264,
+        "model.num_layers": 1,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-35",
+      "params": {
+        "model.cell": "lstm",
+        "train.lr": 0.000136,
+        "model.hidden_size": 64,
+        "model.dropout": 0.172,
+        "model.num_layers": 1,
+        "model.bidirectional_future": true
+      }
+    },
+    {
+      "name": "config-36",
+      "params": {
+        "model.cell": "rnn",
+        "train.lr": 0.00133,
+        "model.hidden_size": 128,
+        "model.dropout": 0.104,
+        "model.num_layers": 1,
+        "model.bidirectional_future": false
+      }
+    }
+  ]
+}

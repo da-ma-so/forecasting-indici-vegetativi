@@ -1,0 +1,28 @@
+{
+  "run": "config-12-seed42",
+  "best_epoch": 49,
+  "best_val_loss": 0.073846,
+  "epochs_run": 50,
+  "seconds": 452,
+  "checkpoint": "checkpoints/tuning-mlp/config-12-seed42.pt",
+  "seed": 42,
+  "model": {
+    "cell": "rnn",
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.229,
+    "bidirectional_future": false,
+    "horizon_scale_days": 30,
+    "type": "mlp"
+  },
+  "train": {
+    "epochs": 50,
+    "patience": 6,
+    "lr_patience": 2,
+    "lr_factor": 0.5,
+    "max_grad_norm": 1.0,
+    "batch_size": 256,
+    "lr": 0.00052,
+    "num_workers": 0
+  }
+}

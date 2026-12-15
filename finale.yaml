@@ -1,0 +1,25 @@
+# Modello finale, letto da `python -m src.main finale`.
+# Ensemble di più reti con gli stessi iperparametri e seed diversi, poi calibrazione degli
+# intervalli tarata sulle aree di train escluse dal filtro. Le scelte e il loro perché sono
+# in docs/training.md (sezione "Run finale riproducibile").
+#
+# Tutte le altre chiavi (budget, patience, batch, clipping, seed della calibrazione) restano
+# quelle di config.yaml, le stesse usate nel tuning.
+
+# Configurazione vincitrice del tuning (results/tuning/vincitore.md): dà il nome alle run.
+config: config-22
+
+# Iperparametri della configurazione vincitrice, nella stessa forma di tuning.yaml.
+params:
+  model.cell: gru
+  train.lr: 0.001
+  model.hidden_size: 128
+  model.dropout: 0.17
+  model.num_layers: 2
+  model.bidirectional_future: true
+
+# Seed delle reti dell'ensemble: il seed di config.yaml e i due seed extra del tuning.
+seeds: [42, 1, 2]
+
+# Nome dell'ensemble in predictions/; le previsioni calibrate vanno in <ensemble>-calibrato.
+ensemble: ens-finale

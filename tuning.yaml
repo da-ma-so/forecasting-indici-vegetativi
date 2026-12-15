@@ -1,0 +1,33 @@
+# Piano del tuning degli iperparametri, letto da `python -m src.main tune`.
+# Si scrive PRIMA di lanciare e non si cambia guardando i risultati: le scelte e il
+# loro perché sono in docs/training.md (sezione "Tuning").
+#
+# Metodo: ricerca casuale. Ogni configurazione estrae insieme tutti gli iperparametri
+# di `space`; la chiave di `balanced` prende ogni suo valore lo stesso numero di volte.
+# Tutte le altre chiavi (budget, patience, batch, seed) restano quelle di config.yaml.
+
+# Seed dell'estrazione: con lo stesso seed le configurazioni sono sempre le stesse.
+sampling_seed: 0
+
+# Chiave bilanciata: ogni cella ricorrente compare runs_per_value volte (3 x 12 = 36).
+balanced:
+  key: model.cell
+  values: [gru, lstm, rnn]
+  runs_per_value: 12
+
+# Spazio di ricerca: chiave della config -> come si estrae il valore.
+#   log_uniform: uniforme sul logaritmo tra low e high (per il learning rate);
+#   uniform:     uniforme tra low e high;
+#   choice:      uno dei valori della lista, tutti con la stessa probabilità.
+space:
+  train.lr: {type: log_uniform, low: 0.0001, high: 0.01}
+  model.hidden_size: {type: choice, values: [32, 64, 128]}
+  model.dropout: {type: uniform, low: 0.0, high: 0.4}
+  model.num_layers: {type: choice, values: [1, 2]}
+  model.bidirectional_future: {type: choice, values: [false, true]}
+
+# Scelta del vincitore, sulla sola validation e in scala originale.
+selection:
+  metric: PINBALL        # media sui 3 indici; più bassa = meglio
+  top: 5                 # le migliori si rilanciano con i seed qui sotto
+  extra_seeds: [1, 2]    # oltre al seed di config.yaml: vince la media più bassa sui 3 seed

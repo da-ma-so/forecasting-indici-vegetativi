@@ -1,0 +1,20 @@
+# Ogni coppia passato/futuro riceve gli stessi 12 campioni di iperparametri.
+sampling_seed: 0
+balanced:
+  key: model.cell_pair
+  values: [gru/gru, gru/lstm, gru/rnn, lstm/gru, lstm/lstm, lstm/rnn, rnn/gru, rnn/lstm, rnn/rnn]
+  runs_per_value: 12
+  shared_samples: true
+
+space:
+  train.lr: {type: log_uniform, low: 0.0001, high: 0.01}
+  model.hidden_size: {type: choice, values: [32, 64, 128]}
+  model.dropout: {type: uniform, low: 0.0, high: 0.4}
+  model.num_layers: {type: choice, values: [1, 2]}
+  model.bidirectional_future: {type: choice, values: [false, true]}
+  model.fusion: {type: choice, values: [concat]}
+
+selection:
+  metric: PINBALL
+  top: 5
+  extra_seeds: [1, 2]

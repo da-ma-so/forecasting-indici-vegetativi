@@ -1,0 +1,28 @@
+{
+  "run": "config-29-seed2",
+  "best_epoch": 14,
+  "best_val_loss": 0.089845,
+  "epochs_run": 20,
+  "seconds": 255,
+  "checkpoint": "checkpoints/tuning-tcn/config-29-seed2.pt",
+  "seed": 2,
+  "model": {
+    "cell": "lstm",
+    "hidden_size": 64,
+    "num_layers": 2,
+    "dropout": 0.192,
+    "bidirectional_future": false,
+    "horizon_scale_days": 30,
+    "history_encoder": "tcn"
+  },
+  "train": {
+    "epochs": 50,
+    "patience": 6,
+    "lr_patience": 2,
+    "lr_factor": 0.5,
+    "max_grad_norm": 1.0,
+    "batch_size": 256,
+    "lr": 0.00602,
+    "num_workers": 0
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "run": "config-20-seed42",
+  "config": "config-20",
+  "seed": 42,
+  "params": {
+    "model.cell": "lstm",
+    "train.lr": 0.00766,
+    "model.hidden_size": 32,
+    "model.dropout": 0.146,
+    "model.num_layers": 2,
+    "model.bidirectional_future": false
+  },
+  "best_epoch": 15,
+  "epochs_run": 21,
+  "seconds": 524,
+  "checkpoint": "checkpoints/tuning-attenzione/config-20-seed42.pt",
+  "windows": 11344,
+  "metrics": {
+    "MAE": {
+      "NDVI": 0.04411414624236406,
+      "GNDVI": 0.03468059918112371,
+      "EVI": 0.0418862272592359
+    },
+    "RMSE": {
+      "NDVI": 0.07034629693348167,
+      "GNDVI": 0.059731378278084654,
+      "EVI": 0.0713812382542489
+    },
+    "WMAPE": {
+      "NDVI": 0.09888911663847996,
+      "GNDVI": 0.07056686641942825,
+      "EVI": 0.12584457594883333
+    },
+    "MASE": {
+      "NDVI": 0.6891271902473,
+      "GNDVI": 0.6631942774144562,
+      "EVI": 0.7110708614135812
+    },
+    "PINBALL": {
+      "NDVI": 0.01476009932703622,
+      "GNDVI": 0.011702404195404225,
+      "EVI": 0.01406161211128647
+    },
+    "CRPS": {
+      "NDVI": 0.026534947613835628,
+      "GNDVI": 0.02097900422941107,
+      "EVI": 0.025251179179219423
+    },
+    "COVERAGE": {
+      "NDVI": 0.7532616361071932,
+      "GNDVI": 0.7653678890456042,
+      "EVI": 0.7709508697696286
+    },
+    "INTERVAL_WIDTH": {
+      "NDVI": 0.12153349703218969,
+      "GNDVI": 0.09587514573873687,
+      "EVI": 0.1223070494144048
+    },
+    "CROSSING_RATE": {
+      "NDVI": 0.0,
+      "GNDVI": 0.0,
+      "EVI": 0.0
+    }
+  },
+  "mean": {
+    "MAE": 0.04022699089424123,
+    "RMSE": 0.06715297115527175,
+    "WMAPE": 0.09843351966891385,
+    "MASE": 0.6877974430251125,
+    "PINBALL": 0.01350803854457564,
+    "CRPS": 0.024255043674155374,
+    "COVERAGE": 0.7631934649741421,
+    "INTERVAL_WIDTH": 0.11323856406177712,
+    "CROSSING_RATE": 0.0
+  }
+}

@@ -1,0 +1,59 @@
+# Configurazione unica del progetto, letta da src/main.py.
+# Ogni valore si può sovrascrivere da riga di comando, ad esempio:
+#   python -m src.main --set train.lr=0.0005 --set seed=1 train
+
+seed: 42
+device: auto            # auto = cuda se disponibile, altrimenti cpu
+
+data:
+  dir: DATA/DATA        # cartella con le 4 sottocartelle degli split (non versionata)
+  # Lo scaler da usare per TUTTI gli split è quello di train (vedi DATA/DATA/README.md).
+  scaler_split: train
+  # Train è filtrato alle 31 aree della lista dei docenti: il filtro e il
+  # percorso della lista (splits/train_tiles_crop60.txt) stanno in src/data/files.py.
+  # Validation ricavata dal train filtrato (regola in src/data/validation.py):
+  # ~80/20, metà della validation da tile intere (val-zone) e metà da minicubi interi (val-cubi).
+  # File versionato con la validation: tutto il codice legge questo.
+  # Si rigenera solo con `python -m src.main valsplit --save`.
+  validation_file: splits/validation.json
+  validation:
+    zone_frac: 0.10             # quota di ogni clima in val-zone
+    cubi_frac: 0.10             # quota di train in val-cubi
+    max_tile_windows: 2000      # tile più grandi non vanno in val-zone
+    min_tiles_per_climate: 3    # climi con meno tile non vanno in val-zone
+
+quantiles: [0.1, 0.5, 0.9]
+
+targets: [NDVI, GNDVI, EVI]
+
+# Modello (src/models/network.py): rete ricorrente a due rami storia -> futuro,
+# residuo sulla persistenza, quantili ordinati per costruzione. Opzioni da confrontare
+# nel tuning sulla validation.
+model:
+  cell: gru                    # gru | lstm | rnn
+  hidden_size: 64
+  num_layers: 1                # 2 = rete ricorrente profonda (strati impilati)
+  dropout: 0.1                 # nella testa e, con più strati, tra uno strato e l'altro
+  bidirectional_future: false  # true = il futuro si legge anche all'indietro (è tutto noto in input)
+  horizon_scale_days: 30       # i giorni dall'ultimo passaggio al target si dividono per questo
+
+train:
+  epochs: 50            # massimo: di solito si ferma prima (arresto anticipato)
+  patience: 6           # si ferma dopo 6 epoche di fila senza miglioramento sulla validation
+  # Learning rate che cala (ReduceLROnPlateau): con lr_patience 2 il lr si moltiplica per
+  # lr_factor alla 3a epoca di fila senza miglioramento. Così, prima dell'arresto alla 6a,
+  # il lr più basso ha 3 epoche per sbloccare la validation.
+  lr_patience: 2
+  lr_factor: 0.5
+  # Gradient clipping: se la norma del gradiente di tutti i pesi supera questo valore, il
+  # gradiente si riscala a questa norma (stessa direzione, passo più corto). Protegge le reti
+  # ricorrenti dall'exploding gradient. null = nessun clipping.
+  max_grad_norm: 1.0
+  batch_size: 256
+  lr: 0.001
+  num_workers: 0
+
+paths:
+  checkpoints: checkpoints   # non versionata
+  predictions: predictions   # previsioni salvate (formato in docs/formato-previsioni.md)
+  results: results           # tabelle delle metriche (versionata)
