@@ -279,10 +279,11 @@ def build_slides(results, first_id, logos):
                 "con intervalli sopra 0.", ACCENT),
         callout("L'orizzonte in giorni non si misura", "Differenze dentro il rumore: né utile né inutile.", OCRA)))
     s16 = section(ids[3], total, "Ablation: cosa conta nel modello",
-                  "Due ablation con gli stessi iperparametri e gli stessi 3 seed, confrontate in modo appaiato sulla validation con "
-                  "il modello base (ensemble non calibrato). Senza residuo sulla persistenza il CRPS su val-cubi peggiora con "
-                  "intervalli tutti sopra zero, quindi il residuo resta. Senza orizzonte in giorni la differenza non è misurabile. "
-                  "Il vento non è un'ablation: l'abbiamo escluso per scelta.",
+                  "Nelle ablation togliamo un pezzo alla volta, con gli stessi iperparametri e gli stessi tre semi, e confrontiamo "
+                  "le stesse finestre. In media sulla validation le differenze non si vedono. Il confronto appaiato però mostra che "
+                  "senza il residuo sulla persistenza il modello peggiora sulle aree già viste: il residuo resta. Senza l'orizzonte "
+                  "in giorni non c'è una differenza misurabile: lo teniamo perché ha senso fisicamente. In generale cambiamo il "
+                  "modello solo davanti a un vantaggio dimostrato.",
                   "Ablation: cosa conta nel modello",
                   '<div style="display: flex; gap: 72px;"><div style="width: 1000px;">'
                   + table(["ablation", "pinball", "CRPS", "MASE", "coverage"], table_rows, 0)
