@@ -236,14 +236,14 @@ def build_slides(results, first_id, logos):
         ("MASE", "Errore del modello diviso l'errore della persistenza. Sotto 1 facciamo meglio della persistenza.", ACCENT),
         ("Pinball e CRPS", "Errore asimmetrico sui quantili 0.1, 0.5, 0.9: pinball = media sui tre, CRPS = 2 × integrale a trapezi.", OCRA),
         ("Coverage", "Quante volte il valore vero cade dentro l'intervallo 0.1–0.9: dice se gli intervalli sono affidabili.", GREEN)))
-    s13 = section(ids[0], total, "Come si misura: le metriche dei docenti",
+    s13 = section(ids[0], total, "Come si misura: le metriche",
                   "Per valutare usiamo lo script dei docenti. La MASE è l'errore del nostro modello diviso l'errore "
                   "della persistenza. Sotto 1 facciamo meglio della persistenza. "
                   "Ci serve perché dice se il modello aggiunge qualcosa rispetto a copiare l'ultimo valore, ed è "
                   'confrontabile tra i tre indici anche se hanno scale diverse. La pinball è la loss che vi ha mostrato '
                   "Maria, qui in scala originale: è il numero con cui abbiamo scelto il modello. Infine la coverage dice quante volte il valore vero cade dentro l'intervallo. Ci "
                   'serve perché dice se gli intervalli sono affidabili.',
-                  "Come si misura: le metriche dei docenti", f'<div style="max-width: 1400px;">{cards}</div>',
+                  "Come si misura: le metriche", f'<div style="max-width: 1400px;">{cards}</div>',
                   "", logos)
 
     ms_validation = full[(MODEL, "validation")]
