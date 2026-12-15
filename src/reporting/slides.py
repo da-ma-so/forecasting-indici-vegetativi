@@ -126,6 +126,23 @@ def calibration_steps(factor):
         callout("Tarato su aree escluse dal train", "Non sulla validation, che resta pulita per giudicare.", GREEN)))
 
 
+def calibration_effect(rows):
+    """Riga della slide 16 su cosa cambia con la calibrazione: coverage media dei 3 indici prima e dopo, per split.
+
+    rows: medie per (modello, split) di results/finale/metriche.csv (mean_rows), con il modello calibrato e non.
+    La mediana non si muove, quindi MAE e MASE sono uguali prima e dopo: cambia solo la coverage.
+    """
+    def coverage(model, splits):
+        return [rows[(model, split)]["COVERAGE"] for split in splits]
+
+    def span(values):
+        return f'<span style="white-space: nowrap;">{pct(min(values), 0).rstrip("%")}-{pct(max(values), 0)}</span>'
+
+    (before,), (after,) = coverage(UNCALIBRATED_MODEL, SPLITS[:1]), coverage(MODEL, SPLITS[:1])
+    return (f"Con la calibrazione la coverage sale: validation da {pct(before)} a {pct(after)} (attesa 80%), test da "
+            f"{span(coverage(UNCALIBRATED_MODEL, SPLITS[1:]))} a {span(coverage(MODEL, SPLITS[1:]))}. MAE e MASE non cambiano.")
+
+
 def section(number, total, label, notes, title, body, source, logos, dark=False):
     """Una slide completa (sezione HTML) nel formato del template: titolo, corpo, fonte, piè di pagina e loghi."""
     background = GREEN if dark else TEMPLATE_SLIDE_BG
@@ -248,9 +265,10 @@ def build_slides(results, first_id, logos):
 
     s15 = section(ids[2], total, "Coverage: il modello era troppo sicuro, lo calibriamo", CALIBRATION_NOTES,
                   "Coverage: il modello era troppo sicuro, lo calibriamo",
-                  '<div style="display: flex; gap: 64px; align-items: flex-start;">'
+                  '<div style="display: flex; gap: 64px; align-items: flex-start;"><div style="width: 1080px; flex-shrink: 0;">'
                   + image_tag(figures / "coverage-per-insieme.png", "Coverage dell'intervallo 0.1-0.9 per indice e split",
-                              "width: 1080px; height: auto; display: block; flex-shrink: 0;")
+                              "width: 1080px; height: auto; display: block;")
+                  + text(calibration_effect(full), 26, MUTED, margin="24px 0 0") + "</div>"
                   + f'<div style="width: 552px;">{calibration_steps(load_adopted_factor(results, UNCALIBRATED_MODEL))}</div></div>', "", logos)
 
     table_rows = [[ABLATION_LABELS[m], num(r["PINBALL"]), num(r["CRPS"]), num(r["MASE"], 3), pct(r["COVERAGE"])]
@@ -261,16 +279,17 @@ def build_slides(results, first_id, logos):
                 "con intervalli sopra 0.", ACCENT),
         callout("L'orizzonte in giorni non si misura", "Differenze dentro il rumore: né utile né inutile.", OCRA)))
     s16 = section(ids[3], total, "Ablation: cosa conta nel modello",
-                  "Due ablation con gli stessi iperparametri e gli stessi 3 seed, confrontate in modo appaiato sulla validation con "
-                  "il modello base (ensemble non calibrato). Senza residuo sulla persistenza il CRPS su val-cubi peggiora con "
-                  "intervalli tutti sopra zero, quindi il residuo resta. Senza orizzonte in giorni la differenza non è misurabile. "
-                  "Il vento non è un'ablation: l'abbiamo escluso per scelta.",
+                  "Nelle ablation togliamo un pezzo alla volta, con gli stessi iperparametri e gli stessi tre semi, e confrontiamo "
+                  "le stesse finestre. In media sulla validation le differenze non si vedono. Il confronto appaiato però mostra che "
+                  "senza il residuo sulla persistenza il modello peggiora sulle aree già viste: il residuo resta. Senza l'orizzonte "
+                  "in giorni non c'è una differenza misurabile: lo teniamo perché ha senso fisicamente. In generale cambiamo il "
+                  "modello solo davanti a un vantaggio dimostrato.",
                   "Ablation: cosa conta nel modello",
                   '<div style="display: flex; gap: 72px;"><div style="width: 1000px;">'
                   + table(["ablation", "pinball", "CRPS", "MASE", "coverage"], table_rows, 0)
                   + text("Validation, media dei 3 indici, ensemble di 3 seed non calibrati.", 26, MUTED, margin="24px 0 0")
                   + f'</div><div style="width: 640px; padding-top: 20px;">{verdict}</div></div>',
-                  "Fonte: results/ablazioni/ablazioni.md (python -m src.main ablazioni)", logos)
+                  "", logos)
 
     near, far = days_group(groups, "<=10", "MAE"), days_group(groups, ">30", "MAE")
     near_ref, far_ref = days_group(groups, "<=10", "MAE rif"), days_group(groups, ">30", "MAE rif")
