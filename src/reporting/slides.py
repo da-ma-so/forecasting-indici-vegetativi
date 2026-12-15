@@ -244,7 +244,7 @@ def build_slides(results, first_id, logos):
                   "Maria, qui in scala originale: è il numero con cui abbiamo scelto il modello. Infine la coverage dice quante volte il valore vero cade dentro l'intervallo. Ci "
                   'serve perché dice se gli intervalli sono affidabili.',
                   "Come si misura: le metriche dei docenti", f'<div style="max-width: 1400px;">{cards}</div>',
-                  "Fonte: docs/metriche.md · python -m src.main metriche ens-finale-calibrato", logos)
+                  "", logos)
 
     ms_validation = full[(MODEL, "validation")]
     ms_ood_t = full[(MODEL, "ood-t")]
@@ -261,7 +261,7 @@ def build_slides(results, first_id, logos):
                   "Il modello batte le baseline su ogni split", table(headers, split_rows, None)
                   + text("Più basso è meglio. Media dei 3 indici; la validation è l'unico split usato per le scelte.", 26,
                          MUTED, margin="24px 0 48px") + highlights,
-                  "Fonte: results/finale/metriche.md (python -m src.main finale)", logos)
+                  "", logos)
 
     s15 = section(ids[2], total, "Coverage: il modello era troppo sicuro, lo calibriamo", CALIBRATION_NOTES,
                   "Coverage: il modello era troppo sicuro, lo calibriamo",
@@ -313,7 +313,7 @@ def build_slides(results, first_id, logos):
                   + image_tag(figures / "esempi-previsione-NDVI.png", "Sei esempi di previsione dell'NDVI con la fascia 0.1-0.9",
                               "width: 1000px; height: auto; display: block; flex-shrink: 0;")
                   + f'<div style="width: 640px;">{errors}</div></div>',
-                  "Fonte: results/errori/ens-finale-calibrato.md · results/grafici/esempi-previsione-NDVI.png", logos)
+                  "", logos)
 
     takeaways = "".join((
         callout("Batte persistenza e quantile regression", f"Sbagliamo circa il {pct(1 - ms_validation['MASE'], 0)} in meno della persistenza sulla validation e il "
