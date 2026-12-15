@@ -126,6 +126,23 @@ def calibration_steps(factor):
         callout("Tarato su aree escluse dal train", "Non sulla validation, che resta pulita per giudicare.", GREEN)))
 
 
+def calibration_effect(rows):
+    """Riga della slide 16 su cosa cambia con la calibrazione: coverage media dei 3 indici prima e dopo, per split.
+
+    rows: medie per (modello, split) di results/finale/metriche.csv (mean_rows), con il modello calibrato e non.
+    La mediana non si muove, quindi MAE e MASE sono uguali prima e dopo: cambia solo la coverage.
+    """
+    def coverage(model, splits):
+        return [rows[(model, split)]["COVERAGE"] for split in splits]
+
+    def span(values):
+        return f'<span style="white-space: nowrap;">{pct(min(values), 0).rstrip("%")}-{pct(max(values), 0)}</span>'
+
+    (before,), (after,) = coverage(UNCALIBRATED_MODEL, SPLITS[:1]), coverage(MODEL, SPLITS[:1])
+    return (f"Con la calibrazione la coverage sale: validation da {pct(before)} a {pct(after)} (attesa 80%), test da "
+            f"{span(coverage(UNCALIBRATED_MODEL, SPLITS[1:]))} a {span(coverage(MODEL, SPLITS[1:]))}. MAE e MASE non cambiano.")
+
+
 def section(number, total, label, notes, title, body, source, logos, dark=False):
     """Una slide completa (sezione HTML) nel formato del template: titolo, corpo, fonte, piè di pagina e loghi."""
     background = GREEN if dark else TEMPLATE_SLIDE_BG
@@ -248,9 +265,10 @@ def build_slides(results, first_id, logos):
 
     s15 = section(ids[2], total, "Coverage: il modello era troppo sicuro, lo calibriamo", CALIBRATION_NOTES,
                   "Coverage: il modello era troppo sicuro, lo calibriamo",
-                  '<div style="display: flex; gap: 64px; align-items: flex-start;">'
+                  '<div style="display: flex; gap: 64px; align-items: flex-start;"><div style="width: 1080px; flex-shrink: 0;">'
                   + image_tag(figures / "coverage-per-insieme.png", "Coverage dell'intervallo 0.1-0.9 per indice e split",
-                              "width: 1080px; height: auto; display: block; flex-shrink: 0;")
+                              "width: 1080px; height: auto; display: block;")
+                  + text(calibration_effect(full), 26, MUTED, margin="24px 0 0") + "</div>"
                   + f'<div style="width: 552px;">{calibration_steps(load_adopted_factor(results, UNCALIBRATED_MODEL))}</div></div>', "", logos)
 
     table_rows = [[ABLATION_LABELS[m], num(r["PINBALL"]), num(r["CRPS"]), num(r["MASE"], 3), pct(r["COVERAGE"])]

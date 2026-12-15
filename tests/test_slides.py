@@ -5,7 +5,7 @@ import re
 
 import pytest
 
-from src.reporting.slides import (END_MARKER, SLIDE_STATE, START_MARKER, extract_logos, highlight_row,
+from src.reporting.slides import (END_MARKER, SLIDE_STATE, START_MARKER, calibration_effect, extract_logos, highlight_row,
                                  insert_slides, mean_rows, num, paired_range, pct, signed,
                                  step_coverage_range)
 
@@ -89,3 +89,14 @@ def test_il_totale_delle_slide_si_aggiorna_su_tutto_il_deck():
     template = _template(3).replace('id="1"', 'id="1" aria-label="Slide 1 of 3"')
     result = insert_slides(template, ['<section class="deck-slide" id="4" aria-label="Slide 4 of 4"></section>'], 1)
     assert 'aria-label="Slide 1 of 4"' in result and 'of 3"' not in result
+
+
+def test_effetto_della_calibrazione_prima_e_dopo_per_split():
+    # Validation 0,74 -> 0,81; sui test (id, ood-s, ood-t) da 0,65-0,68 a 0,73-0,76, scritti come intervallo.
+    before = {"validation": 0.74, "id": 0.68, "ood-s": 0.66, "ood-t": 0.65}
+    after = {"validation": 0.81, "id": 0.76, "ood-s": 0.74, "ood-t": 0.73}
+    rows = {**{("ens-finale", s): {"COVERAGE": c} for s, c in before.items()},
+            **{("ens-finale-calibrato", s): {"COVERAGE": c} for s, c in after.items()}}
+    assert calibration_effect(rows) == ("Con la calibrazione la coverage sale: validation da 74,0% a 81,0% (attesa 80%), "
+                                        "test da <span style=\"white-space: nowrap;\">65-68%</span> a "
+                                        '<span style="white-space: nowrap;">73-76%</span>. MAE e MASE non cambiano.')
