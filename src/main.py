@@ -31,7 +31,6 @@ Esempi:
     python -m src.main grafici ens-finale-calibrato  # coverage per insieme ed esempi di previsione
     python -m src.main ablazioni                     # tabella delle ablation sulla validation
     python -m src.main meteo-mese                    # meteo mancante: media per mese contro media unica
-    python -m src.main slide                         # slide dei risultati nel template HTML
     python -m src.main baseline persistence
 Si lancia dalla radice della repo. Funziona anche `python src/main.py ...`.
 
@@ -273,12 +272,6 @@ def cmd_meteo_mese(cfg, args):
                      project_path(cfg["paths"]["results"]), cfg["seed"])
 
 
-def cmd_slide(cfg, args):
-    """Slide dei risultati e delle conclusioni: genera il Blocco 3 nel template HTML."""
-    from src.reporting.slides import run_slides
-    run_slides(project_path(cfg["paths"]["results"]))
-
-
 def cmd_calibrazione_escluse(cfg, args):
     """Calibrazione degli intervalli tarata su metà delle aree escluse e verificata sull'altra metà."""
     from src.evaluation.calibration import run_excluded_calibration
@@ -466,9 +459,6 @@ def parse_args():
     p.set_defaults(func=cmd_ablazioni)
     p = sub.add_parser("meteo-mese", help="meteo mancante: media per mese contro media unica sulla validation")
     p.set_defaults(func=cmd_meteo_mese)
-
-    p = sub.add_parser("slide", help="genera le slide dei risultati (Blocco 3) nel template HTML")
-    p.set_defaults(func=cmd_slide)
 
     p = sub.add_parser("calibrazione-escluse", help="calibrazione degli intervalli tarata su metà delle aree di "
                        "train escluse dal filtro e verificata sull'altra metà")
