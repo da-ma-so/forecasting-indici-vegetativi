@@ -1,0 +1,19 @@
+modello,insieme,indice,tile,diff MAE,MAE da,MAE a,diff CRPS,CRPS da,CRPS a
+ens-abl-senza-residuo,val-zone,NDVI,6,0.0002,-0.0009,0.0020,-0.0002,-0.0011,0.0010
+ens-abl-senza-residuo,val-zone,GNDVI,6,-0.0001,-0.0008,0.0005,-0.0002,-0.0008,0.0002
+ens-abl-senza-residuo,val-zone,EVI,6,-0.0002,-0.0011,0.0008,-0.0003,-0.0010,0.0005
+ens-abl-senza-residuo,val-cubi,NDVI,25,0.0009,0.0004,0.0014,0.0006,0.0003,0.0008
+ens-abl-senza-residuo,val-cubi,GNDVI,25,0.0003,0.0001,0.0006,0.0003,0.0001,0.0005
+ens-abl-senza-residuo,val-cubi,EVI,25,0.0004,0.0001,0.0007,0.0003,0.0001,0.0005
+ens-abl-senza-orizzonte,val-zone,NDVI,6,-0.0006,-0.0014,0.0004,-0.0004,-0.0010,0.0001
+ens-abl-senza-orizzonte,val-zone,GNDVI,6,-0.0005,-0.0011,0.0001,-0.0004,-0.0008,0.0000
+ens-abl-senza-orizzonte,val-zone,EVI,6,-0.0004,-0.0012,0.0003,-0.0003,-0.0008,0.0002
+ens-abl-senza-orizzonte,val-cubi,NDVI,25,0.0001,-0.0002,0.0003,0.0001,-0.0001,0.0002
+ens-abl-senza-orizzonte,val-cubi,GNDVI,25,0.0002,-0.0000,0.0004,0.0001,0.0000,0.0002
+ens-abl-senza-orizzonte,val-cubi,EVI,25,0.0002,0.0000,0.0004,0.0001,0.0000,0.0002
+ens-abl-fusione-concat,val-zone,NDVI,6,-0.0002,-0.0015,0.0008,-0.0003,-0.0010,0.0003
+ens-abl-fusione-concat,val-zone,GNDVI,6,-0.0002,-0.0011,0.0004,-0.0002,-0.0008,0.0002
+ens-abl-fusione-concat,val-zone,EVI,6,-0.0004,-0.0011,0.0000,-0.0003,-0.0007,0.0000
+ens-abl-fusione-concat,val-cubi,NDVI,25,-0.0003,-0.0006,-0.0000,-0.0002,-0.0004,-0.0000
+ens-abl-fusione-concat,val-cubi,GNDVI,25,-0.0005,-0.0007,-0.0002,-0.0004,-0.0005,-0.0001
+ens-abl-fusione-concat,val-cubi,EVI,25,-0.0003,-0.0005,-0.0001,-0.0002,-0.0003,-0.0000

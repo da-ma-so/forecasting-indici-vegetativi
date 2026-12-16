@@ -1,0 +1,13 @@
+modello,run,PINBALL
+ens-base,tuning/config-22-seed42,0.0132
+ens-base,tuning/config-22-seed1,0.0132
+ens-base,tuning/config-22-seed2,0.0132
+ens-abl-senza-residuo,abl-senza-residuo-seed42,0.0131
+ens-abl-senza-residuo,abl-senza-residuo-seed1,0.0131
+ens-abl-senza-residuo,abl-senza-residuo-seed2,0.0131
+ens-abl-senza-orizzonte,abl-senza-orizzonte-seed42,0.0131
+ens-abl-senza-orizzonte,abl-senza-orizzonte-seed1,0.0131
+ens-abl-senza-orizzonte,abl-senza-orizzonte-seed2,0.0131
+ens-abl-fusione-concat,abl-fusione-concat-seed42,0.0130
+ens-abl-fusione-concat,abl-fusione-concat-seed1,0.0129
+ens-abl-fusione-concat,abl-fusione-concat-seed2,0.0130

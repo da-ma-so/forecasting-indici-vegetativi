@@ -1,0 +1,10 @@
+# Versioni pinnate. Per torch con GPU NVIDIA installare prima:
+#   pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu126
+# (senza GPU basta il comando standard: pip install -r requirements.txt)
+torch==2.12.1
+numpy==2.4.4
+matplotlib==3.10.9
+pandas==3.0.2
+scipy==1.18.1
+PyYAML==6.0.4
+pytest==8.4.2

@@ -1,0 +1,25 @@
+modello,insieme,indice,COVERAGE prima,COVERAGE dopo,CRPS prima,CRPS dopo,diff CRPS
+ens-finale,escluse-A,NDVI,0.7219,0.8000,0.0267,0.0265,-0.0002
+ens-finale,escluse-A,GNDVI,0.7197,0.8000,0.0210,0.0208,-0.0001
+ens-finale,escluse-A,EVI,0.7448,0.8000,0.0244,0.0242,-0.0001
+ens-finale,escluse-B,NDVI,0.7284,0.8062,0.0280,0.0279,-0.0001
+ens-finale,escluse-B,GNDVI,0.7216,0.8016,0.0224,0.0222,-0.0001
+ens-finale,escluse-B,EVI,0.7436,0.7984,0.0257,0.0256,-0.0001
+ens-finale,val-zone,NDVI,0.6803,0.7656,0.0287,0.0283,-0.0003
+ens-finale,val-zone,GNDVI,0.6866,0.7676,0.0225,0.0223,-0.0003
+ens-finale,val-zone,EVI,0.7162,0.7757,0.0264,0.0263,-0.0002
+ens-finale,val-cubi,NDVI,0.7798,0.8519,0.0216,0.0217,0.0001
+ens-finale,val-cubi,GNDVI,0.7864,0.8607,0.0175,0.0176,0.0001
+ens-finale,val-cubi,EVI,0.7944,0.8467,0.0206,0.0206,0.0001
+ens-finale,validation,NDVI,0.7289,0.8077,0.0252,0.0251,-0.0001
+ens-finale,validation,GNDVI,0.7352,0.8131,0.0201,0.0200,-0.0001
+ens-finale,validation,EVI,0.7544,0.8103,0.0236,0.0235,-0.0001
+ens-finale,id,NDVI,0.6785,0.7603,0.0360,0.0355,-0.0005
+ens-finale,id,GNDVI,0.6561,0.7465,0.0290,0.0285,-0.0004
+ens-finale,id,EVI,0.7074,0.7651,0.0333,0.0331,-0.0003
+ens-finale,ood-s,NDVI,0.6672,0.7507,0.0443,0.0437,-0.0006
+ens-finale,ood-s,GNDVI,0.6435,0.7287,0.0366,0.0360,-0.0006
+ens-finale,ood-s,EVI,0.6805,0.7414,0.0449,0.0444,-0.0005
+ens-finale,ood-t,NDVI,0.6461,0.7320,0.0391,0.0384,-0.0006
+ens-finale,ood-t,GNDVI,0.6389,0.7247,0.0323,0.0317,-0.0006
+ens-finale,ood-t,EVI,0.6702,0.7366,0.0369,0.0365,-0.0004

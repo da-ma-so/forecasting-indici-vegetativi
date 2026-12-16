@@ -1,0 +1,28 @@
+{
+  "run": "config-19-seed2",
+  "best_epoch": 14,
+  "best_val_loss": 0.068501,
+  "epochs_run": 20,
+  "seconds": 240,
+  "checkpoint": "checkpoints/tuning-fcn/config-19-seed2.pt",
+  "seed": 2,
+  "model": {
+    "cell": "gru",
+    "hidden_size": 128,
+    "num_layers": 1,
+    "dropout": 0.269,
+    "bidirectional_future": true,
+    "horizon_scale_days": 30,
+    "fcn_history": true
+  },
+  "train": {
+    "epochs": 50,
+    "patience": 6,
+    "lr_patience": 2,
+    "lr_factor": 0.5,
+    "max_grad_norm": 1.0,
+    "batch_size": 256,
+    "lr": 0.00145,
+    "num_workers": 0
+  }
+}

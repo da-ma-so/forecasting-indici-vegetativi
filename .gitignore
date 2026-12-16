@@ -1,0 +1,68 @@
+# --- Dati (scaricati a parte, non versionati) ---
+DATA/
+data/
+# eccezione: src/data/ è codice (il pacchetto Python dei dati), non dati
+!src/data/
+*.nc
+*.zarr/
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.parquet
+
+# --- Checkpoint e log di training ---
+# Solo il modello finale è versionato (3 checkpoint e scaler.json, circa 7 MB):
+# serve a fare le previsioni su un test esterno subito dopo il clone.
+checkpoints/*
+!checkpoints/finale/
+checkpoints/finale/*
+!checkpoints/finale/config-22-seed*.pt
+!checkpoints/finale/scaler.json
+*.pt
+!checkpoints/finale/config-22-seed*.pt
+*.pth
+*.ckpt
+*.safetensors
+runs/
+lightning_logs/
+wandb/
+mlruns/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Ambienti virtuali ---
+.venv/
+venv/
+env/
+.conda/
+
+# --- Notebook ---
+.ipynb_checkpoints/
+
+# --- Segreti e configurazioni locali ---
+.env
+.env.*
+*.key
+
+# --- Editor e sistema operativo ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Materiale del corso ---
+DL_Project.pdf
+
+# --- Office (file temporanei) ---
+~$*
+
+# --- Output generati ---
+predictions/

@@ -1,0 +1,4 @@
+modello,indice,fattore step 1,fattore step 2,fattore step 3,diff CRPS su B,CRPS da,CRPS a,calibrare
+ens-finale,NDVI,1.1727,1.2475,1.2504,-0.0001,-0.0002,-0.0000,sì
+ens-finale,GNDVI,1.1917,1.2388,1.2458,-0.0001,-0.0002,-0.0000,sì
+ens-finale,EVI,1.0977,1.1806,1.2051,-0.0001,-0.0002,-0.0000,sì
