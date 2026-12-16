@@ -3,6 +3,8 @@
 Progetto del corso di Deep Learning.
 Gruppo: Dario ([@Narderio](https://github.com/Narderio)), Maria ([@marialabancaa](https://github.com/marialabancaa)), Sofia ([@sooofi](https://github.com/sooofi)).
 
+Slide della presentazione: [docs/slide/slide-progetto-DL.pptx](docs/slide/slide-progetto-DL.pptx).
+
 ## Il problema
 
 A partire da serie temporali Sentinel-2 e meteo (dataset **GreenEarthNet**, minicubi 128x128 px a 20 m, Europa, 2017-2022), il compito è prevedere tre indici vegetativi calcolati sui pixel di coltura senza nuvole:
